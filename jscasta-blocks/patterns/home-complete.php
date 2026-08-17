@@ -9,6 +9,8 @@
  */
 
 require __DIR__ . '/hero.php';
+require __DIR__ . '/experience-section.php';
+require __DIR__ . '/client-name-carousel.php';
 require __DIR__ . '/outcome.php';
 require __DIR__ . '/proof-strip.php';
 require __DIR__ . '/inquiry.php';

@@ -202,6 +202,9 @@ img {
 }
 
 .jscasta-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   min-height: min(760px, calc(100svh - 76px));
   box-sizing: border-box;
@@ -210,8 +213,22 @@ img {
   padding-bottom: clamp(1.75rem, 2vw, 2.25rem);
 }
 
+.jscasta-hero > .jscasta-hero__mobile-background {
+  display: none;
+}
+
+.jscasta-hero > .jscasta-hero__grid {
+  position: relative;
+  z-index: 1;
+}
+
 .jscasta-hero__grid {
   gap: clamp(2rem, 4%, 4.5rem);
+}
+
+.jscasta-hero__grid > .wp-block-column:only-child {
+  flex-basis: 100% !important;
+  width: 100%;
 }
 
 .jscasta-hero__copy {
@@ -236,6 +253,20 @@ img {
   max-width: 720px;
   margin-top: 1.25rem;
   margin-bottom: 0;
+}
+
+@media (min-width: 1241px) {
+  .jscasta-hero__copy {
+    max-width: 1280px;
+  }
+
+  .jscasta-hero__title {
+    max-width: 1200px;
+  }
+
+  .jscasta-hero__subhead {
+    max-width: 860px;
+  }
 }
 
 .jscasta-hero__buttons,
@@ -290,6 +321,34 @@ img {
   letter-spacing: 0.12em;
   text-align: left;
   text-transform: uppercase;
+}
+
+.jscasta-experience-section {
+  box-sizing: border-box;
+  padding: clamp(2.75rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 4rem);
+  overflow: hidden;
+  background: var(--wp--preset--color--black);
+  color: var(--wp--preset--color--off-white);
+}
+
+.jscasta-experience-section > .wp-block-image,
+.jscasta-experience-section > .jscasta-experience-section__inner,
+.jscasta-experience-section .jscasta-experience-section__inner {
+  width: min(100%, var(--wp--style--global--wide-size));
+  max-width: var(--wp--style--global--wide-size);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.jscasta-experience-section .jscasta-media-placeholder,
+.jscasta-experience-section .jscasta-media-placeholder img {
+  width: 100%;
+  max-width: none;
+}
+
+.jscasta-experience-section .jscasta-media-placeholder img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 .jscasta-note-card {
@@ -560,6 +619,91 @@ img {
 .jscasta-benefit-row h3 {
   font-size: 1.9rem;
   line-height: 1.08;
+}
+
+/* Editable visual benefit cards. Each image is managed by its Cover block. */
+.jscasta-benefit-cards__heading {
+  max-width: 900px;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.jscasta-benefit-cards__grid {
+  align-items: stretch !important;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.jscasta-benefit-cards__grid > .wp-block-column {
+  min-width: 0;
+}
+
+.jscasta-benefit-card {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(340px, 31vw, 460px) !important;
+  overflow: hidden;
+  border: 1px solid rgba(211, 169, 87, 0.55);
+  border-radius: 6px;
+  background: var(--wp--preset--color--black);
+  box-shadow: 0 16px 38px rgba(5, 5, 5, 0.16);
+  color: var(--wp--preset--color--off-white);
+  transition: transform 280ms ease, box-shadow 280ms ease;
+}
+
+.jscasta-benefit-card .wp-block-cover__image-background {
+  transition: transform 450ms ease, filter 450ms ease;
+}
+
+.jscasta-benefit-card .wp-block-cover__background {
+  opacity: 0.72;
+  transition: opacity 360ms ease;
+}
+
+.jscasta-benefit-card__content {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: clamp(1.35rem, 2.4vw, 2rem);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+}
+
+.jscasta-benefit-card__title,
+.jscasta-benefit-card__copy {
+  max-width: 30rem;
+  margin-right: 0;
+  margin-left: 0;
+  color: var(--wp--preset--color--off-white);
+}
+
+.jscasta-benefit-card__title {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  line-height: 0.98;
+}
+
+.jscasta-benefit-card__copy {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.55;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jscasta-benefit-card:hover,
+  .jscasta-benefit-card:focus-within {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(5, 5, 5, 0.24);
+  }
+
+  .jscasta-benefit-card:hover .wp-block-cover__background,
+  .jscasta-benefit-card:focus-within .wp-block-cover__background {
+    opacity: 0.5;
+  }
+
+  .jscasta-benefit-card:hover .wp-block-cover__image-background,
+  .jscasta-benefit-card:focus-within .wp-block-cover__image-background {
+    transform: scale(1.035);
+  }
 }
 
 .jscasta-proof-editorial {
@@ -916,6 +1060,19 @@ img {
     width: 100%;
   }
 
+  .jscasta-hero__buttons .wp-block-button__link {
+    box-sizing: border-box;
+    min-height: 68px;
+    padding: 1.15rem 1.5rem !important;
+    border-width: 2px !important;
+    font-size: 1.125rem !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    overflow-wrap: normal;
+    word-break: normal;
+    white-space: normal;
+  }
+
   .jscasta-event-list {
     grid-template-columns: 1fr;
   }
@@ -935,9 +1092,53 @@ img {
   .jscasta-brand__name {
     font-size: 1.65rem;
   }
+
+  .jscasta-experience-section {
+    padding: 2.5rem 1.25rem;
+  }
+}
+
+@media (max-width: 680px) and (orientation: portrait) {
+  .jscasta-hero {
+    background-attachment: scroll !important;
+  }
+
+  .jscasta-hero > .jscasta-hero__mobile-background {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    display: flex;
+    width: 100%;
+    max-width: none;
+    min-height: 100%;
+    margin: 0;
+  }
+
+  .jscasta-hero__mobile-background .wp-block-cover__image-background {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 @media (max-width: 782px) {
+	.jscasta-benefit-cards__grid {
+		flex-direction: column;
+	}
+
+	.jscasta-benefit-cards__grid > .wp-block-column {
+		flex-basis: 100% !important;
+		width: 100%;
+	}
+
+	.jscasta-benefit-card {
+		min-height: clamp(330px, 105vw, 440px) !important;
+	}
+
+	.jscasta-benefit-card.is-in-view .wp-block-cover__background {
+		opacity: 0.54;
+	}
+
   .admin-bar .site-header {
     top: 46px;
   }
@@ -968,6 +1169,14 @@ img {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+
+	.jscasta-benefit-card {
+		transform: none !important;
+	}
+
+	.jscasta-benefit-card .wp-block-cover__background {
+		opacity: 0.6;
+	}
 }
 
 /* Editable client-name ribbon. Runtime clones are created only on the frontend. */
@@ -1032,6 +1241,29 @@ img {
   white-space: nowrap;
 }
 
+.jscasta-client-carousel__source > .wp-block-image,
+.jscasta-client-carousel__clone > .wp-block-image {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: clamp(8rem, 14vw, 13.75rem);
+  height: clamp(2.25rem, 3.4vw, 3.25rem);
+  margin: 0;
+}
+
+.jscasta-client-carousel__source > .wp-block-image img,
+.jscasta-client-carousel__clone > .wp-block-image img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+	filter: grayscale(1) brightness(0) invert(1);
+  opacity: 0.82;
+}
+
 .jscasta-client-carousel.is-animated .jscasta-client-carousel__track {
   animation: jscasta-client-carousel-scroll var(--jscasta-client-carousel-duration, 38s) linear infinite;
 }
@@ -1061,6 +1293,12 @@ img {
   .jscasta-client-carousel__clone {
     gap: 2.8rem;
     padding-right: 2.8rem;
+  }
+
+  .jscasta-client-carousel__source > .wp-block-image,
+  .jscasta-client-carousel__clone > .wp-block-image {
+    max-width: 10.5rem;
+    height: 2.5rem;
   }
 }
 

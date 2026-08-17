@@ -4,17 +4,17 @@
  * Slug: jscasta/hero
  * Categories: featured, jscasta/home
  * Keywords: jscasta, corporate, homepage, hero
- * Description: Corporate strolling magic hero with media placeholder and primary actions.
+ * Description: Corporate strolling magic hero with its editable copy and primary action.
  * Inserter: yes
  */
 ?>
 
 <!-- wp:group {"tagName":"section","anchor":"home","align":"full","className":"jscasta-section jscasta-hero","backgroundColor":"midnight","textColor":"off-white","lock":{"remove":true},"layout":{"type":"constrained"}} -->
 <section id="home" class="wp-block-group alignfull jscasta-section jscasta-hero has-off-white-color has-midnight-background-color has-text-color has-background">
-	<!-- wp:columns {"align":"wide","verticalAlignment":"center","className":"jscasta-hero__grid"} -->
-	<div class="wp-block-columns alignwide are-vertically-aligned-center jscasta-hero__grid">
-		<!-- wp:column {"verticalAlignment":"center","width":"62%","className":"jscasta-hero__copy"} -->
-		<div class="wp-block-column is-vertically-aligned-center jscasta-hero__copy" style="flex-basis:62%">
+	<!-- wp:group {"align":"wide","className":"jscasta-hero__grid","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group alignwide jscasta-hero__grid">
+		<!-- wp:group {"className":"jscasta-hero__copy","layout":{"type":"constrained","justifyContent":"left"}} -->
+		<div class="wp-block-group jscasta-hero__copy">
 			<!-- wp:paragraph {"className":"jscasta-eyebrow"} -->
 			<p class="jscasta-eyebrow">International corporate magician, based in Sydney</p>
 			<!-- /wp:paragraph -->
@@ -39,16 +39,8 @@
 			<p class="jscasta-hero__service-area has-silver-color has-text-color has-small-font-size">Based in Sydney and available across New South Wales. Interstate and international engagements are available by arrangement.</p>
 			<!-- /wp:paragraph -->
 		</div>
-		<!-- /wp:column -->
-
-		<!-- wp:column {"verticalAlignment":"center","width":"38%","className":"jscasta-hero__visual"} -->
-		<div class="wp-block-column is-vertically-aligned-center jscasta-hero__visual" style="flex-basis:38%">
-			<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"jscasta-media-placeholder"} -->
-			<figure class="wp-block-image size-full jscasta-media-placeholder"><img src="<?php echo esc_url( wp_make_link_relative( get_theme_file_uri( 'assets/images/video-thumbnail.svg' ) ) ); ?>" alt="Editorial illustration representing a live JSCASTA performance"/><figcaption class="wp-element-caption">Selected live performance moments</figcaption></figure>
-			<!-- /wp:image -->
-		</div>
-		<!-- /wp:column -->
+		<!-- /wp:group -->
 	</div>
-	<!-- /wp:columns -->
+	<!-- /wp:group -->
 </section>
 <!-- /wp:group -->

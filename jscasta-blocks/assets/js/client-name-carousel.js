@@ -43,6 +43,7 @@
       clone.setAttribute("aria-hidden", "true");
       clone.inert = true;
       removeIds(clone);
+      clone.querySelectorAll("img").forEach((image) => image.setAttribute("alt", ""));
       track.appendChild(clone);
     }
 
