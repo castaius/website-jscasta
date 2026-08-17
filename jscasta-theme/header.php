@@ -51,22 +51,16 @@
         </button>
 
         <div class="nav-panel" data-menu-panel>
-          <?php
-          wp_nav_menu( array(
-          	'theme_location' => 'primary',
-          	'container'      => false,
-          	'menu_class'     => 'nav-links',
-          	'fallback_cb'    => 'jscasta_fallback_primary_menu',
-          	'depth'          => 2,
-          ) );
-          ?>
+          <ul class="nav-links">
+            <li><a href="<?php echo esc_url( home_url( '/#how-it-works' ) ); ?>"><?php esc_html_e( 'How it works', 'jscasta' ); ?></a></li>
+            <li><a href="<?php echo esc_url( home_url( '/#engagements' ) ); ?>"><?php esc_html_e( 'Formats', 'jscasta' ); ?></a></li>
+            <li><a href="<?php echo esc_url( home_url( '/#events' ) ); ?>"><?php esc_html_e( 'Events', 'jscasta' ); ?></a></li>
+            <li><a href="<?php echo esc_url( home_url( '/#credibility' ) ); ?>"><?php esc_html_e( 'Proof', 'jscasta' ); ?></a></li>
+            <li><a href="<?php echo esc_url( home_url( '/experiences/' ) ); ?>"><?php esc_html_e( 'More work', 'jscasta' ); ?></a></li>
+          </ul>
           <a class="button button-primary nav-cta" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>">
-            <?php esc_html_e( 'Book JSCASTA', 'jscasta' ); ?>
+            <?php esc_html_e( 'Tell me about your event', 'jscasta' ); ?>
           </a>
-          <div class="language-switcher" aria-label="<?php esc_attr_e( 'Language selector', 'jscasta' ); ?>">
-            <a class="is-active" href="<?php echo esc_url( home_url( '/' ) ); ?>" hreflang="en" aria-current="page">EN</a>
-            <a href="<?php echo esc_url( home_url( '/index-es.html' ) ); ?>" hreflang="es">ES</a>
-          </div>
         </div>
       </nav>
     </header>

@@ -67,6 +67,66 @@ function jscasta_enqueue_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'jscasta_enqueue_assets' );
 
+function jscasta_front_page_title( $parts ) {
+	if ( is_front_page() ) {
+		$parts['title'] = __( 'Corporate Magician Sydney | JSCASTA Strolling Magic', 'jscasta' );
+		unset( $parts['site'] );
+		unset( $parts['tagline'] );
+	}
+
+	return $parts;
+}
+add_filter( 'document_title_parts', 'jscasta_front_page_title' );
+
+function jscasta_front_page_metadata() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+
+	$description = 'Hire a Sydney corporate magician for interactive strolling magic at corporate events, networking nights, conferences, awards, client functions, and company celebrations.';
+	$og_description = 'Interactive strolling magic from a Sydney corporate magician who creates energy, conversation, and memorable shared moments.';
+	?>
+    <meta name="description" content="<?php echo esc_attr( $description ); ?>" />
+    <meta property="og:title" content="<?php echo esc_attr__( 'Corporate Magician Sydney | JSCASTA', 'jscasta' ); ?>" />
+    <meta property="og:description" content="<?php echo esc_attr( $og_description ); ?>" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="<?php echo esc_url( home_url( '/' ) ); ?>" />
+    <meta name="twitter:card" content="summary_large_image" />
+	<?php
+}
+add_action( 'wp_head', 'jscasta_front_page_metadata', 5 );
+
+function jscasta_ensure_experiences_page() {
+	if ( get_option( 'jscasta_experiences_page_setup_complete' ) ) {
+		return;
+	}
+
+	$existing_page = get_page_by_path( 'experiences', OBJECT, 'page' );
+
+	if ( $existing_page instanceof WP_Post ) {
+		update_option( 'jscasta_experiences_page_setup_complete', 1 );
+		return;
+	}
+
+	$page_id = wp_insert_post(
+		array(
+			'post_title'   => __( 'Experiences', 'jscasta' ),
+			'post_name'    => 'experiences',
+			'post_status'  => 'publish',
+			'post_type'    => 'page',
+			'post_content' => '',
+		),
+		true
+	);
+
+	if ( ! is_wp_error( $page_id ) ) {
+		update_post_meta( $page_id, '_wp_page_template', 'page-experiences.php' );
+		update_option( 'jscasta_experiences_page_setup_complete', 1 );
+	}
+}
+add_action( 'after_switch_theme', 'jscasta_ensure_experiences_page' );
+add_action( 'admin_init', 'jscasta_ensure_experiences_page' );
+
 function jscasta_widgets_init() {
 	register_sidebar( array(
 		'name'          => __( 'Sidebar', 'jscasta' ),
@@ -96,29 +156,22 @@ function jscasta_asset_uri( $path ) {
 
 function jscasta_fallback_primary_menu() {
 	echo '<ul class="nav-links">';
-	echo '<li class="nav-dropdown"><a href="' . esc_url( home_url( '/#shows' ) ) . '" aria-haspopup="true">' . esc_html__( 'Experiences', 'jscasta' ) . '</a>';
-	echo '<div class="nav-dropdown-menu" aria-label="' . esc_attr__( 'Experience pages', 'jscasta' ) . '">';
-	echo '<a href="' . esc_url( home_url( '/shows/' ) ) . '">' . esc_html__( 'Shows', 'jscasta' ) . '</a>';
-	echo '<a href="' . esc_url( home_url( '/workshops/' ) ) . '">' . esc_html__( 'Workshops & Keynotes', 'jscasta' ) . '</a>';
-	echo '<a href="' . esc_url( home_url( '/virtual-experiences/' ) ) . '">' . esc_html__( 'Virtual Experiences', 'jscasta' ) . '</a>';
-	echo '<a href="' . esc_url( home_url( '/brand-activations/' ) ) . '">' . esc_html__( 'Brand Activations', 'jscasta' ) . '</a>';
-	echo '</div></li>';
-	echo '<li><a href="' . esc_url( home_url( '/#work' ) ) . '">' . esc_html__( 'Work', 'jscasta' ) . '</a></li>';
-	echo '<li><a href="' . esc_url( home_url( '/magical-thinking/' ) ) . '">' . esc_html__( 'Magical Thinking', 'jscasta' ) . '</a></li>';
-	echo '<li><a href="' . esc_url( home_url( '/#about' ) ) . '">' . esc_html__( 'About', 'jscasta' ) . '</a></li>';
-	echo '<li><a href="' . esc_url( home_url( '/#contact' ) ) . '">' . esc_html__( 'Contact', 'jscasta' ) . '</a></li>';
+	echo '<li><a href="' . esc_url( home_url( '/#how-it-works' ) ) . '">' . esc_html__( 'How it works', 'jscasta' ) . '</a></li>';
+	echo '<li><a href="' . esc_url( home_url( '/#engagements' ) ) . '">' . esc_html__( 'Formats', 'jscasta' ) . '</a></li>';
+	echo '<li><a href="' . esc_url( home_url( '/#events' ) ) . '">' . esc_html__( 'Events', 'jscasta' ) . '</a></li>';
+	echo '<li><a href="' . esc_url( home_url( '/#credibility' ) ) . '">' . esc_html__( 'Proof', 'jscasta' ) . '</a></li>';
+	echo '<li><a href="' . esc_url( home_url( '/experiences/' ) ) . '">' . esc_html__( 'More work', 'jscasta' ) . '</a></li>';
 	echo '</ul>';
 }
 
 function jscasta_fallback_footer_menu() {
 	$items = array(
-		'#home'      => __( 'Home', 'jscasta' ),
-		'#shows'     => __( 'Shows', 'jscasta' ),
-		'#workshops' => __( 'Workshops', 'jscasta' ),
-		'virtual-experiences' => __( 'Virtual Experiences', 'jscasta' ),
-		'#work'      => __( 'Work', 'jscasta' ),
-		'#about'     => __( 'About', 'jscasta' ),
-		'#contact'   => __( 'Contact', 'jscasta' ),
+		'#home'         => __( 'Home', 'jscasta' ),
+		'#how-it-works' => __( 'How it works', 'jscasta' ),
+		'#events'       => __( 'Events', 'jscasta' ),
+		'#credibility'  => __( 'Proof', 'jscasta' ),
+		'experiences'   => __( 'More work', 'jscasta' ),
+		'#contact'      => __( 'Contact', 'jscasta' ),
 	);
 
 	foreach ( $items as $href => $label ) {
